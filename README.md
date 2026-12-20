@@ -45,7 +45,7 @@ List endpoints support pagination. Customers, products, and orders also support 
 
 ## Run locally on Windows
 
-Install Git and [uv](https://docs.astral.sh/uv/). Python 3.14 is managed by the project environment.
+Install Git and [uv](https://docs.astral.sh/uv/). The project supports Python 3.13 and newer.
 
 ```powershell
 uv sync
@@ -58,11 +58,11 @@ uv run python manage.py runserver 8001
 
 Open `http://127.0.0.1:8001/api/docs/` to explore the API. The default local database is SQLite.
 
-## Live demo
+## Deployment
 
-This repository includes a Render Blueprint (`render.yaml`) for a free Docker web service. In Render, create a Blueprint from this repository and apply the `free` plan. The service runs database migrations and seeds fictional sample products when it starts.
+No public demo is live yet. A Render Blueprint (`render.yaml`) is included, but Render requested a payment card to verify this account, so no service was created. For a no-card deployment, see [the PythonAnywhere guide](DEPLOY_PYTHONANYWHERE.md). Its free web app has small limits and expires after one month unless renewed.
 
-The free service can sleep after 15 minutes without traffic and may take about a minute to wake. Its SQLite demo data is ephemeral and is recreated when the service restarts. Customer and order routes remain staff-only; the product catalog is public read-only. Do not use this demo for real customer or order data.
+The demo uses SQLite and fictional sample products. Customer and order routes remain staff-only; the product catalog is public read-only. Do not use this demo for real customer or order data.
 
 ### Use PostgreSQL with Docker
 
