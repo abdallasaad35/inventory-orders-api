@@ -60,7 +60,7 @@ Open `http://127.0.0.1:8001/api/docs/` to explore the API. The default local dat
 
 ## Deployment
 
-No public demo is live yet. A Render Blueprint (`render.yaml`) is included, but Render requested a payment card to verify this account, so no service was created. For a no-card deployment, see [the PythonAnywhere guide](DEPLOY_PYTHONANYWHERE.md). Its free web app has small limits and expires after one month unless renewed.
+Live demo: [API health](https://abdallasaad.pythonanywhere.com/api/health/), [Swagger documentation](https://abdallasaad.pythonanywhere.com/api/docs/), and [public product catalog](https://abdallasaad.pythonanywhere.com/api/v1/products/). The free PythonAnywhere app has limited resources and must be renewed monthly by logging in; see [deployment notes](DEPLOY_PYTHONANYWHERE.md).
 
 The demo uses SQLite and fictional sample products. Customer and order routes remain staff-only; the product catalog is public read-only. Do not use this demo for real customer or order data.
 
