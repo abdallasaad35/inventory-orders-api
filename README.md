@@ -58,6 +58,12 @@ uv run python manage.py runserver 8001
 
 Open `http://127.0.0.1:8001/api/docs/` to explore the API. The default local database is SQLite.
 
+## Live demo
+
+This repository includes a Render Blueprint (`render.yaml`) for a free Docker web service. In Render, create a Blueprint from this repository and apply the `free` plan. The service runs database migrations and seeds fictional sample products when it starts.
+
+The free service can sleep after 15 minutes without traffic and may take about a minute to wake. Its SQLite demo data is ephemeral and is recreated when the service restarts. Customer and order routes remain staff-only; the product catalog is public read-only. Do not use this demo for real customer or order data.
+
 ### Use PostgreSQL with Docker
 
 Start Docker Desktop, then run:

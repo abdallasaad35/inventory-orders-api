@@ -135,7 +135,24 @@ def test_stock_adjustment_cannot_make_stock_negative(staff_client, product):
     assert InventoryMovement.objects.count() == 0
 
 
-def test_api_requires_staff_authentication(customer, product):
+def test_demo_catalog_is_public_but_writes_require_staff(product):
     client = APIClient()
 
-    assert client.get("/api/v1/products/").status_code == 401
+    listed = client.get("/api/v1/products/")
+    created = client.post(
+        "/api/v1/products/",
+        {"sku": "DEMO-002", "name": "Another Product", "unit_price": "9.00"},
+        format="json",
+    )
+
+    assert listed.status_code == 200
+    assert listed.data["count"] == 1
+    assert listed.data["results"][0]["sku"] == "DEMO-001"
+    assert created.status_code == 401
+
+
+def test_customers_and_orders_remain_staff_only(customer):
+    client = APIClient()
+
+    assert client.get("/api/v1/customers/").status_code == 401
+    assert client.get("/api/v1/orders/").status_code == 401

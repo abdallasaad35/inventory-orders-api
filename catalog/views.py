@@ -8,6 +8,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from .models import Customer, InventoryMovement, Order, OrderItem, Product
+from .permissions import IsReadOnlyOrAdminUser
 from .serializers import (
     CustomerSerializer,
     HealthSerializer,
@@ -40,6 +41,7 @@ class CustomerViewSet(viewsets.ModelViewSet):
 class ProductViewSet(viewsets.ModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    permission_classes = [IsReadOnlyOrAdminUser]
     filterset_fields = ["is_active"]
     search_fields = ["sku", "name", "description"]
     ordering_fields = ["sku", "name", "unit_price", "stock_quantity", "created_at"]
