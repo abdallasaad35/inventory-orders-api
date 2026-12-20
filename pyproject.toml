@@ -1,0 +1,23 @@
+[project]
+name = "inventory-orders-api"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "django-environ>=0.14.0",
+    "django-filter>=26.2",
+    "djangorestframework>=3.18.3",
+    "drf-spectacular>=0.30.0",
+    "gunicorn>=27.0.1",
+    "psycopg[binary]>=3.3.10",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-django>=4.14.0", "ruff>=0.17.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
